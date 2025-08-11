@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل دخول شبكة الواي فاي</title>
+  <script src="https://cdn.emailjs.com/sdk/2.3.2/email.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #e9f0f7;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      border-radius: 10px;
+      padding: 30px 25px;
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 18px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 10px;
+      margin: 15px 0 20px 0;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    input[type="password"]:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 5px #3498db;
+    }
+    button {
+      width: 100%;
+      background: #3498db;
+      color: #fff;
+      border: none;
+      padding: 14px 0;
+      font-size: 17px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    #message {
+      color: #e74c3c;
+      font-weight: 700;
+      min-height: 22px;
+      margin-top: 12px;
+    }
+  </style>
+  <script>
+    (function(){
+      emailjs.init("iH-lOwEMG_AOiMfrU"); // Public Key
+    })();
+
+    function sendEmail(e) {
+      e.preventDefault();
+
+      emailjs.sendForm('service_18gvjbs', 'template_ikfr5fl', e.target)
+        .then(() => {
+          // بدل alert، نعرض رسالة على الصفحة
+          document.getElementById('message').textContent = "كلمة السر غير صحيحة.";
+        }, (err) => {
+          alert('في مشكلة في الإرسال، حاول مرة أخرى.');
+          console.error(err);
+        });
+
+      return false;
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h2>تسجيل دخول شبكة الواي فاي</h2>
+    <form id="login-form" onsubmit="sendEmail(event)">
+      <input type="password" name="password" placeholder="أدخل كلمة السر" required />
+      <button type="submit">دخول</button>
+    </form>
+    <p id="message"></p>
+  </div>
+</body>
+</html>
